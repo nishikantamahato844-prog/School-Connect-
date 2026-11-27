@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | School Connect</title>
+
+    <link rel="stylesheet" href="../Css/admin.css">
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <h1>School Connect</h1>
+        <p>School Administration</p>
+    </div>
+    <div class="profile">👤</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Admin Dashboard</h2>
+        <p>Golamara High School</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Students</p>
+            <h2>--</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Teachers</p>
+            <h2>--</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Parents</p>
+            <h2>--</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Requests</p>
+            <h2 id="pendingCount">2</h2>
+        </div>
+    </section>
+
+    <section class="requests">
+        <div class="section-heading">
+            <h3>Account Requests</h3>
+            <span id="requestBadge">2 Pending</span>
+        </div>
+
+        <div class="request-card" id="request1">
+            <div class="request-top">
+                <h4>Rahul Mahato</h4>
+                <span class="role">Student</span>
+            </div>
+
+            <div class="details">
+                Email: rahul@example.com<br>
+                Class: XI<br>
+                School ID: GHS001
+            </div>
+
+            <div class="actions">
+                <button class="approve"
+                    onclick="approveRequest('request1')">
+                    Approve
+                </button>
+
+                <button class="reject"
+                    onclick="rejectRequest('request1')">
+                    Reject
+                </button>
+            </div>
+        </div>
+
+        <div class="request-card" id="request2">
+            <div class="request-top">
+                <h4>Priya Sharma</h4>
+                <span class="role">Teacher</span>
+            </div>
+
+            <div class="details">
+                Email: priya@example.com<br>
+                Mobile: 9876543210<br>
+                School ID: GHS001
+            </div>
+
+            <div class="actions">
+                <button class="approve"
+                    onclick="approveRequest('request2')">
+                    Approve
+                </button>
+
+                <button class="reject"
+                    onclick="rejectRequest('request2')">
+                    Reject
+                </button>
+            </div>
+        </div>
+
+        <p class="empty" id="emptyRequests">
+            No pending account requests.
+        </p>
+    </section>
+
+    <section class="menu">
+        <a href="#" class="menu-item">
+            <span>👨‍🎓</span>
+            Manage Students
+        </a>
+
+        <a href="#" class="menu-item">
+            <span>👨‍🏫</span>
+            Manage Teachers
+        </a>
+
+        <a href="#" class="menu-item">
+            <span>📢</span>
+            School Notices
+        </a>
+
+        <a href="#" class="menu-item">
+            <span>📚</span>
+            Manage Classes
+        </a>
+    </section>
+
+</main>
+
+<script src="../script/admin.js"></script>
+</body>
+</html>

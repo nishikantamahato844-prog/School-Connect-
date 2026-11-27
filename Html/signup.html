@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Account | School Connect</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f7f1;
+    color: #244b30;
+    min-height: 100vh;
+    padding: 25px 18px;
+}
+
+.container {
+    max-width: 430px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background: #d7eddb;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin: auto auto 12px;
+}
+
+h1 {
+    color: #287943;
+    font-size: 26px;
+}
+
+header p {
+    color: #78917d;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.form-box {
+    background: white;
+    padding: 23px 19px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #244b3010;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #87958a;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce9de;
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    color: #244b30;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: #43965c;
+}
+
+.school {
+    background: #edf7ef;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.school span {
+    color: #34864d;
+    font-weight: bold;
+}
+
+#studentDetails {
+    display: none;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #34864d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+.bottom {
+    text-align: center;
+    font-size: 13px;
+    color: #87958a;
+    margin-top: 20px;
+}
+
+a {
+    color: #34864d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: #9aaa9d;
+    font-size: 12px;
+    margin-top: 28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">🎓</div>
+    <h1>School Connect</h1>
+    <p>Your school, connected.</p>
+</header>
+
+<main class="form-box">
+
+    <h2>Request an account</h2>
+    <p class="subtitle">
+        Fill in your details. Your school administrator
+        will review your request.
+    </p>
+
+    <div class="school">
+        Selected school:
+        <span id="schoolName">Golamara High School</span>
+    </div>
+
+    <form id="signupForm">
+
+        <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your full name" required>
+        </div>
+
+        <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+        </div>
+
+        <div class="field">
+            <label for="mobile">Mobile number</label>
+            <input type="tel" id="mobile"
+                   placeholder="Enter mobile number"
+                   pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="field">
+            <label for="role">I am a</label>
+            <select id="role" required>
+                <option value="">Choose account type</option>
+                <option value="student">Student</option>
+                <option value="parent">Parent</option>
+                <option value="teacher">Teacher</option>
+            </select>
+        </div>
+
+        <div id="studentDetails">
+
+            <div class="field">
+                <label for="className">Class</label>
+                <select id="className">
+                    <option value="">Select class</option>
+                    <option>V</option>
+                    <option>VI</option>
+                    <option>VII</option>
+                    <option>VIII</option>
+                    <option>IX</option>
+                    <option>X</option>
+                    <option>XI</option>
+                    <option>XII</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="section">Section (if applicable)</label>
+                <input type="text" id="section"
+                       placeholder="Enter section">
+            </div>
+
+            <div class="field" id="parentStudentName">
+                <label for="childName">Student's name</label>
+                <input type="text" id="childName"
+                       placeholder="Enter your child's name">
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Request
+        </button>
+
+    </form>
+
+    <div class="bottom">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </div>
+
+</main>
+
+<footer>School Connect © 2026</footer>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const schoolId = params.get("school") || "GHS001";
+
+const schools = {
+    "GHS001": "Golamara High School"
+};
+
+document.getElementById("schoolName").textContent =
+    schools[schoolId] || "Selected School";
+
+const role = document.getElementById("role");
+const details = document.getElementById("studentDetails");
+const className = document.getElementById("className");
+const childName = document.getElementById("childName");
+const parentStudentName = document.getElementById("parentStudentName");
+
+role.addEventListener("change", function () {
+    const value = role.value;
+
+    details.style.display =
+        (value === "student" || value === "parent") ? "block" : "none";
+
+    parentStudentName.style.display =
+        value === "parent" ? "block" : "none";
+
+    className.required = value === "student" || value === "parent";
+    childName.required = value === "parent";
+});
+
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Your request has been prepared! Account requests will work after we connect the backend.");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose School | School Connect</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f7f1;
+    color: #244b30;
+    min-height: 100vh;
+    padding: 25px 18px;
+}
+
+.container {
+    max-width: 430px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 35px 10px 30px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    background: #d7eddb;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin: auto auto 15px;
+}
+
+h1 {
+    font-size: 27px;
+    color: #287943;
+}
+
+header p {
+    color: #78917d;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.content {
+    background: white;
+    padding: 23px 18px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #244b3010;
+}
+
+.content h2 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #87958a;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce9de;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.search:focus {
+    border-color: #43965c;
+}
+
+.school-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid #e3eee5;
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.school-card:hover {
+    background: #f3faf4;
+    border-color: #8fc49a;
+}
+
+.school-icon {
+    width: 45px;
+    height: 45px;
+    background: #e5f3e8;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.school-info {
+    flex: 1;
+}
+
+.school-info h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.school-info p {
+    font-size: 12px;
+    color: #87958a;
+}
+
+.arrow {
+    color: #39844e;
+    font-size: 20px;
+}
+
+#empty {
+    display: none;
+    text-align: center;
+    color: #87958a;
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #75877a;
+}
+
+.register a {
+    color: #287943;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 12px;
+    color: #9aaa9d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">🎓</div>
+        <h1>School Connect</h1>
+        <p>Your school, connected.</p>
+    </header>
+
+    <main class="content">
+        <h2>Choose your school</h2>
+        <p class="subtitle">Search and select your school to continue.</p>
+
+        <input
+            type="text"
+            class="search"
+            id="schoolSearch"
+            placeholder="Search school name or ID..."
+        >
+
+        <div class="school-card"
+             data-name="golamara high school"
+             data-id="ghs001"
+             onclick="selectSchool('GHS001')">
+
+            <div class="school-icon">🏫</div>
+
+            <div class="school-info">
+                <h3>Golamara High School</h3>
+                <p>School ID: GHS001</p>
+            </div>
+
+            <div class="arrow">›</div>
+        </div>
+
+        <p id="empty">No school found.</p>
+
+        <div class="register">
+            Is your school not listed?
+            <br><br>
+            <a href="register-school.html">Register your school</a>
+        </div>
+    </main>
+
+    <footer>
+        School Connect © 2026
+    </footer>
+
+</div>
+
+<script>
+const search = document.getElementById("schoolSearch");
+const school = document.querySelector(".school-card");
+const empty = document.getElementById("empty");
+
+search.addEventListener("input", function () {
+    const value = search.value.trim().toLowerCase().replace(/\s+/g, " ");
+
+    const name = school.dataset.name;
+    const id = school.dataset.id;
+
+    const found = name.includes(value) || id.includes(value);
+
+    school.style.display = found ? "flex" : "none";
+    empty.style.display = found ? "none" : "block";
+});
+
+function selectSchool(schoolId) {
+    window.location.href = "login.html?school=" + schoolId;
+}
+</script>
+
+</body>
+</html>

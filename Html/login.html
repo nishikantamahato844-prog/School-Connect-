@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | School Connect</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f7f1;
+    color: #244b30;
+    min-height: 100vh;
+    padding: 25px 18px;
+}
+
+.container {
+    max-width: 430px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px 25px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    background: #d7eddb;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin: auto auto 14px;
+}
+
+h1 {
+    color: #287943;
+    font-size: 27px;
+}
+
+header p {
+    color: #78917d;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.login-box {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #244b3010;
+}
+
+.login-box h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #87958a;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.school {
+    background: #edf7ef;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.school-icon {
+    font-size: 23px;
+}
+
+.school-info {
+    flex: 1;
+}
+
+.school-info p {
+    font-size: 11px;
+    color: #829186;
+    margin-bottom: 4px;
+}
+
+.school-info h3 {
+    font-size: 13px;
+}
+
+.school a {
+    color: #34864d;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    margin-bottom: 18px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce9de;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    color: #244b30;
+}
+
+input:focus {
+    border-color: #43965c;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #39844e;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    margin: 2px 0 22px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #718276;
+}
+
+.options a,
+.signup a {
+    color: #34864d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: #34864d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:active {
+    background: #286b3d;
+}
+
+.signup {
+    text-align: center;
+    font-size: 13px;
+    color: #829186;
+    margin-top: 22px;
+}
+
+footer {
+    text-align: center;
+    color: #9aaa9d;
+    font-size: 12px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">🎓</div>
+        <h1>School Connect</h1>
+        <p>Your school, connected.</p>
+    </header>
+
+    <main class="login-box">
+
+        <h2>Welcome back!</h2>
+        <p class="subtitle">Login to continue to your account.</p>
+
+        <div class="school">
+            <div class="school-icon">🏫</div>
+
+            <div class="school-info">
+                <p>Selected school</p>
+                <h3 id="schoolName">Golamara High School</h3>
+            </div>
+
+            <a href="school.html">Change</a>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="input-box">
+                <label for="userId">Email or User ID</label>
+                <input
+                    type="text"
+                    id="userId"
+                    placeholder="Enter your email or ID"
+                    required
+                >
+            </div>
+
+            <div class="input-box">
+                <label for="password">Password</label>
+
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="togglePassword"
+                    >Show</button>
+                </div>
+            </div>
+
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox" id="remember">
+                    Remember me
+                </label>
+
+                <a href="#" id="forgotPassword">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="signup.html">Request an account</a>
+        </div>
+
+    </main>
+
+    <footer>
+        School Connect © 2026
+    </footer>
+
+</div>
+
+<script>
+// Show selected school
+const params = new URLSearchParams(window.location.search);
+const schoolId = params.get("school") || "GHS001";
+
+const schools = {
+    "GHS001": "Golamara High School"
+};
+
+document.getElementById("schoolName").textContent =
+    schools[schoolId] || "Selected School";
+
+// Show or hide password
+const password = document.getElementById("password");
+const toggle = document.getElementById("togglePassword");
+
+toggle.addEventListener("click", function () {
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.textContent = "Hide";
+    } else {
+        password.type = "password";
+        toggle.textContent = "Show";
+    }
+});
+
+// Login form
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    alert("Login system is not connected yet. We'll build the backend next!");
+});
+
+// Forgot password
+document.getElementById("forgotPassword").addEventListener("click", function (e) {
+    e.preventDefault();
+    alert("Password recovery will be added later.");
+});
+</script>
+
+</body>
+</html>
