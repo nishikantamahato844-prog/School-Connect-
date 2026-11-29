@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Progress | School Connect</title>
+  <link rel="stylesheet" href="../Css/progress.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="dashboard.html" class="back-btn">←</a>
+    <div>
+      <h2>Student Progress</h2>
+      <p>Academic performance overview</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="student-card">
+      <div class="avatar">S</div>
+      <div>
+        <h3 id="studentName">Student Name</h3>
+        <p id="studentClass">Class XI</p>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div class="summary-card">
+        <h2 id="averageMarks">--</h2>
+        <p>Average Marks</p>
+      </div>
+      <div class="summary-card">
+        <h2 id="attendance">--</h2>
+        <p>Attendance</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Subject-wise Marks</h3>
+      <div id="marksList"></div>
+    </section>
+
+    <section class="section">
+      <h3>Exam Results</h3>
+      <div id="examResults"></div>
+    </section>
+
+    <section class="section">
+      <h3>Attendance Overview</h3>
+      <div id="attendanceDetails"></div>
+    </section>
+
+    <section class="section">
+      <h3>Teacher's Remarks</h3>
+      <div id="teacherRemarks"></div>
+    </section>
+
+  </main>
+
+  <script src="../script/progress.js"></script>
+</body>
+</html>

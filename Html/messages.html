@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | School Connect</title>
+  <link rel="stylesheet" href="../Css/messages.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="dashboard.html" class="back-btn">←</a>
+    <div>
+      <h2>Messages</h2>
+      <p>Parent–Teacher Communication</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div id="accessMessage" class="access-message" hidden>
+      <h3>Access Restricted</h3>
+      <p>Private parent–teacher messaging is available only to parents and teachers.</p>
+      <a href="dashboard.html">Return to Dashboard</a>
+    </div>
+
+    <section id="messagingApp" class="messaging-app" hidden>
+
+      <aside class="contact-panel">
+        <div class="contact-heading">
+          <h3 id="contactHeading">Contacts</h3>
+          <span id="contactCount">0</span>
+        </div>
+
+        <input
+          type="search"
+          id="contactSearch"
+          placeholder="Search contacts..."
+          autocomplete="off"
+        >
+
+        <div id="contactList" class="contact-list"></div>
+      </aside>
+
+      <section class="chat-panel">
+
+        <div id="emptyChat" class="empty-chat">
+          <div class="empty-icon">✉</div>
+          <h3>Select a conversation</h3>
+          <p>Choose a contact to start messaging.</p>
+        </div>
+
+        <div id="activeChat" class="active-chat" hidden>
+
+          <div class="chat-heading">
+            <div class="contact-avatar" id="chatAvatar">T</div>
+            <div>
+              <h3 id="chatName">Contact Name</h3>
+              <p id="chatRole">Teacher</p>
+            </div>
+          </div>
+
+          <div id="messageList" class="message-list"></div>
+
+          <form id="messageForm" class="message-form">
+            <input
+              type="text"
+              id="messageInput"
+              placeholder="Write a message..."
+              maxlength="1000"
+              autocomplete="off"
+              required
+            >
+            <button type="submit" id="sendButton">Send</button>
+          </form>
+
+          <p class="demo-note">
+            Demo messaging: messages are stored only on this device.
+          </p>
+
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <script src="../script/messages.js"></script>
+</body>
+</html>

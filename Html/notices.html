@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notice Board | School Connect</title>
+  <link rel="stylesheet" href="../Css/notices.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="brand">School <span>Connect</span></a>
+    <a href="dashboard.html" class="home-link">← Dashboard</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <div>
+        <p class="school-name" id="schoolName">Golamara High School</p>
+        <h1>Notice Board</h1>
+        <p class="subtitle">Stay updated with the latest school announcements.</p>
+      </div>
+      <button class="publish-btn" id="openFormBtn" hidden>
+        + Publish Notice
+      </button>
+    </section>
+
+    <section class="notice-tools">
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="searchInput"
+          placeholder="Search notices...">
+      </div>
+
+      <div class="filters" id="filterButtons">
+        <button class="filter active" data-category="All">All</button>
+        <button class="filter" data-category="General">General</button>
+        <button class="filter" data-category="Academic">Academic</button>
+        <button class="filter" data-category="Events">Events</button>
+        <button class="filter" data-category="Exams">Exams</button>
+      </div>
+    </section>
+
+    <section class="notice-section">
+      <div class="section-heading">
+        <h2>Latest Notices</h2>
+        <span id="noticeCount">0 notices</span>
+      </div>
+
+      <div id="noticeList" class="notice-list"></div>
+    </section>
+  </main>
+
+  <!-- Publish Notice Modal -->
+  <div class="modal" id="noticeModal">
+    <div class="modal-content">
+      <div class="modal-heading">
+        <div>
+          <h2>Publish a Notice</h2>
+          <p>Share an announcement with your school.</p>
+        </div>
+        <button class="close-btn" id="closeFormBtn" aria-label="Close">×</button>
+      </div>
+
+      <form id="noticeForm">
+        <label for="noticeTitle">Notice title</label>
+        <input id="noticeTitle" type="text"
+          placeholder="Enter notice title" maxlength="100" required>
+
+        <label for="noticeCategory">Category</label>
+        <select id="noticeCategory" required>
+          <option value="General">General</option>
+          <option value="Academic">Academic</option>
+          <option value="Events">Events</option>
+          <option value="Exams">Exams</option>
+        </select>
+
+        <label for="noticePriority">Priority</label>
+        <select id="noticePriority" required>
+          <option value="Normal">Normal</option>
+          <option value="Important">Important</option>
+        </select>
+
+        <label for="noticeContent">Notice details</label>
+        <textarea id="noticeContent" rows="6"
+          placeholder="Write the full notice..." maxlength="3000"
+          required></textarea>
+
+        <button type="submit" class="submit-btn">Publish Notice</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../script/notices.js"></script>
+</body>
+</html>

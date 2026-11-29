@@ -1,54 +1,118 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Golamara High School | Home</title>
-  <link rel="stylesheet" href="index.css">
-  <link rel="stylesheet" href="/Css/common.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | School Connect</title>
+  <link rel="stylesheet" href="../Css/profile.css">
 </head>
 <body>
-  <header>
-    <section class="header-section">
-      <h1 class="mainHeading">Golamara High School</h1>
-      <p class="intro">stay connected</p>
-    </section>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="brand">School <span>Connect</span></a>
+    <a href="dashboard.html" class="back-link">← Dashboard</a>
   </header>
-  <main>
-    <section class="mainHeading_section">
-      <div class="main-heading-area">
-        <div class="heading-container">
-          <img src="/image /classes /profile.png" alt="image" width="15" class="notice-heading-image" />
-          <h2 class="headings notice-headings">Profile:</h2>
+
+  <main class="container">
+    <div class="page-heading">
+      <p class="school-name" id="schoolName">Golamara High School</p>
+      <h1>My Profile</h1>
+      <p class="subtitle">Manage your personal information.</p>
+    </div>
+
+    <section class="profile-card">
+      <div class="profile-header">
+        <div class="avatar-area">
+          <img id="profileImage" src="" alt="Profile picture">
+          <div id="avatarPlaceholder" class="avatar-placeholder">U</div>
+          <label id="photoLabel" class="photo-edit" for="photoInput"
+            title="Change profile picture">✎</label>
+          <input type="file" id="photoInput" accept="image/*" hidden>
         </div>
-      <a class="admin-button" href="/Html/admin.html"><img src="/image /common/admin.png" width="18" alt="image"></a>
+
+        <div class="profile-heading">
+          <h2 id="profileName">User Name</h2>
+          <span class="role-badge" id="profileRole">Student</span>
+          <p id="profileSchool">Golamara High School</p>
+        </div>
       </div>
-      <p>Learn from yesterday, Live for today, Be hopefull for tommorow</p>
-    </section>
-    <section class="body">
-      <div class="block-1">
-        <div class="data_container">
-          <div class="block_heading block-1_heading2">
-            <img src="" alt="" />
-            
+
+      <div class="profile-details">
+        <div class="section-title">
+          <h3>Personal Information</h3>
+          <span class="readonly-label">Account details</span>
+        </div>
+
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="fullName" readonly>
+          <small>Name changes require School Admin approval.</small>
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <div class="email-row">
+            <input type="email" id="email" readonly>
+            <button type="button" id="changeEmailBtn" class="outline-btn">
+              Change
+            </button>
           </div>
+          <small id="emailStatus">Your current email address.</small>
         </div>
+
+        <div class="field">
+          <label>Mobile Number</label>
+          <input type="tel" id="mobile" maxlength="10" placeholder="Enter mobile number"
+            maxlength="15">
+        </div>
+
+        <div class="field">
+          <label>Role</label>
+          <input type="text" id="roleField" readonly>
+        </div>
+
+        <div class="field" id="classField">
+          <label>Class / Section</label>
+          <input type="text" id="className" readonly>
+        </div>
+
+        <button type="button" class="save-btn" id="saveProfileBtn">
+          Save Changes
+        </button>
+
+        <p id="saveMessage" class="message" aria-live="polite"></p>
       </div>
     </section>
-  </main>
-  <footer>
-    <section class="footer-section">
-      <ul class="nav-list">
-        <li class="nav-item"><a class="nav-link" href="/Html/index.html"><div class="nav-div"><img src="/image /common/home.png" alt="img" class="nav-img" /></div><p class="nav-text">Home</p></a>
-        </li>
-         <li class="nav-item"><a class="nav-link" href="/Html/classes.html"><div class="nav-div"><img src="/image /common/classes.png" alt="img" class="nav-img" /></div><p class="nav-text">Classes</p></a>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="/Html/videos.html"><div class="nav-div"><img src="/image /common/videos.png" alt="img" class="nav-img" /></div><p class="nav-text">Videos</p></a>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="/Html/profile.html"><div class="nav-div nav-active"><img src="/image /common/profile2.png" alt="img" class="nav-img" /></div><p class="nav-text">Profile</p></a>
-        </li>
-      </ul>
+
+    <!-- Email change section -->
+    <section class="email-panel" id="emailPanel" hidden>
+      <div class="email-panel-heading">
+        <div>
+          <h3>Change Email Address</h3>
+          <p>Your new email must be verified before it becomes active.</p>
+        </div>
+        <button type="button" id="closeEmailBtn" class="close-btn">×</button>
+      </div>
+
+      <form id="emailForm">
+        <label for="newEmail">New email address</label>
+        <input type="email" id="newEmail"
+          placeholder="Enter your new email" required>
+
+        <button type="submit" class="save-btn">
+          Request Email Change
+        </button>
+      </form>
+
+      <p id="emailMessage" class="message" aria-live="polite"></p>
     </section>
-  </footer>
+
+    <button type="button" id="logoutBtn" class="logout-btn">
+      Log Out
+    </button>
+  </main>
+
+  <script src="../script/profile.js"></script>
 </body>
 </html>

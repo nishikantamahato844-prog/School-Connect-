@@ -1,116 +1,100 @@
-<!DOCTYPE html>
-<html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Golamara High School | Home</title>
-  <link rel="stylesheet" href="/Css/videos.css">
-  <link rel="stylesheet" href="/Css/common.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos | School Connect</title>
+  <link rel="stylesheet" href="../Css/videos.css">
 </head>
-
 <body>
-  <header>
-    <section class="header-section">
-      <h1 class="mainHeading">Golamara High School</h1>
-      <p class="intro">stay connected</p>
-    </section>
-    <section class="main-section">
-      <div class="main-heading-area">
-        <div class="heading-container">
-          <img src="/image /videos /video.png" alt="image" width="15" class="notice-heading-image" />
-          <h2 class="headings notice-headings">Media:</h2>
-        </div>
-      </div>
-      <a class="admin-button" href="/Html/admin.html"><img src="/image /common/admin.png" width="18" alt="image"></a>
-    </section>
-    <section class="video_section">
-      <div class="video_div_container">
-        <div class="video_container">
-          <video src="/image /videos /video1.mp4" preload controls class="video">naruto</video>
-          <h3 class="video_title">Naruto</h3>
-          <div class="tag_container">
-            
-          </div>
-        </div>
-        <div class="video_container">
-          <video src="/image /videos /video1.mp4" preload height="120" width="150" controls class="video">naruto</video>
-          <h3 class="video_title">Naruto</h3>
-          <div class="tag_container">
-            
-          </div>
-        </div>
-        <div class="video_container">
-          <video src="/image /videos /video1.mp4" preload height="120" width="150" controls class="video">naruto</video>
-          <h3 class="video_title">Naruto</h3>
-          <div class="tag_container">
-            
-          </div>
-        </div>
-        <div class="video_container">
-          <video src="/image /videos /video1.mp4" preload height="120" width="150" controls class="video">naruto</video>
-          <h3 class="video_title">Naruto</h3>
-          <div class="tag_container">
-            
-          </div>
-        </div>
-        <div class="video_container">
-          <video src="/image /videos /video1.mp4" preload height="120" width="150" controls class="video">naruto</video>
-          <h3 class="video_title">Naruto</h3>
-          <div class="tag_container">
-            
-          </div>
-        </div>
-        <div class="video_container">
-          <video src="/image /videos /video1.mp4" preload height="120" width="150" controls class="video">naruto</video>
-          <h3 class="video_title">Naruto</h3>
-          <div class="tag_container">
-            
-          </div>
-        </div>
-        <div class="video_container">
-          <video src="/image /videos /video1.mp4" preload height="120" width="150" controls class="video">naruto</video>
-          <h3 class="video_title">Naruto</h3>
-          <div class="tag_container"> 
-            
-          </div>
-        </div>
-        <div class="video_container">
-          <video src="/image /videos /video1.mp4" preload="metadata" height="120" width="150" controls class="video" poster="/image /home/notice1.jpg" onclick="open()">naruto</video>
-          <h3 class="video_title">Naruto</h3>
-          <div class="tag_container">
-            
-          </div>
-        </div>
-      </div>
-    </section>
-  </header>
-  <footer>
-    <section class="footer-section">
-      <ul class="nav-list">
-        <li class="nav-item"><a class="nav-link" href="/Html/index.html">
-            <div class="nav-div"><img src="/image /common/home.png" alt="img" class="nav-img" /></div>
-            <p class="nav-text">Home</p>
-          </a>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="/Html/classes.html">
-            <div class="nav-div"><img src="/image /common/classes.png" alt="img" class="nav-img" /></div>
-            <p class="nav-text">Classes</p>
-          </a>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="/Html/videos.html">
-            <div class="nav-div nav-active"><img src="/image /common/videos2.png" alt="img" class="nav-img" /></div>
-            <p class="nav-text">Videos</p>
-          </a>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="/Html/profile.html">
-            <div class="nav-div"><img src="/image /common/profile.png" alt="img" class="nav-img" /></div>
-            <p class="nav-text">Profile</p>
-          </a>
-        </li>
-      </ul>
-    </section>
-  </footer>
-</body>
 
+  <header class="header">
+    <a href="dashboard.html" class="back-btn">←</a>
+    <div>
+      <h2>Learning Videos</h2>
+      <p>Learn something new every day</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <h2>Explore & Learn</h2>
+      <p>Educational videos for your learning journey.</p>
+    </section>
+
+    <div class="search-box">
+      <input type="search" id="searchInput"
+        placeholder="Search videos or subjects...">
+    </div>
+
+    <div class="filters" id="subjectFilters">
+      <button class="filter-btn active" data-subject="All">All</button>
+      <button class="filter-btn" data-subject="Physics">Physics</button>
+      <button class="filter-btn" data-subject="Chemistry">Chemistry</button>
+      <button class="filter-btn" data-subject="Mathematics">Mathematics</button>
+      <button class="filter-btn" data-subject="Biology">Biology</button>
+      <button class="filter-btn" data-subject="Other">Other</button>
+    </div>
+
+    <section id="adminSection" class="admin-section" hidden>
+      <h3>Manage Videos</h3>
+
+      <form id="videoForm">
+        <input type="text" id="videoTitle"
+          placeholder="Video title" required>
+
+        <select id="videoSubject" required>
+          <option value="">Select subject</option>
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Biology">Biology</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <input type="text" id="teacherName"
+          placeholder="Teacher's name" required>
+
+        <textarea id="videoDescription"
+          placeholder="Short video description" required></textarea>
+
+        <input type="url" id="videoUrl"
+          placeholder="YouTube video URL" required>
+
+        <button type="submit" class="add-btn">
+          + Add Video
+        </button>
+
+        <p id="formMessage"></p>
+      </form>
+    </section>
+
+    <section class="video-section">
+      <div class="section-heading">
+        <h3>Available Videos</h3>
+        <span id="videoCount">0 videos</span>
+      </div>
+
+      <div id="videoList" class="video-grid"></div>
+
+      <p id="emptyMessage" hidden>
+        No videos found.
+      </p>
+    </section>
+
+  </main>
+
+  <div id="videoModal" class="modal" hidden>
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn">×</button>
+      <h3 id="modalTitle"></h3>
+      <div id="videoPlayer" class="video-player"></div>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+  <script src="../script/videos.js"></script>
+</body>
 </html>

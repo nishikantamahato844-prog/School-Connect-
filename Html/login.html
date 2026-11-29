@@ -323,7 +323,11 @@ toggle.addEventListener("click", function () {
 document.getElementById("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
-    alert("Login system is not connected yet. We'll build the backend next!");
+    sessionStorage.setItem("userName", "Nishikanta");
+sessionStorage.setItem("userRole", "parent");
+sessionStorage.setItem("schoolName", "Golamara High School");
+
+window.location.href = "dashboard.html";
 });
 
 // Forgot password

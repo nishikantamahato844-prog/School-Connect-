@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | School Connect</title>
+  <link rel="stylesheet" href="../Css/dashboard.css">
+  <script src="../script/dashboard.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="brand">
+      <span class="brand-icon">SC</span>
+      <span>School Connect</span>
+    </a>
+
+    <div class="top-actions">
+      <button class="icon-button" aria-label="Notifications">♧</button>
+      <a href="profile.html" class="profile-link" id="profileLink">
+        <span class="avatar" id="avatar">U</span>
+        <span id="headerName">User</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <aside class="sidebar">
+      <p class="menu-label">MENU</p>
+      <nav id="sideNavigation"></nav>
+      <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">↪ Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="welcome-section">
+        <div>
+          <p class="eyebrow" id="schoolName">Your School</p>
+          <h1 id="welcomeTitle">Welcome back!</h1>
+          <p class="subtitle">Here's what's happening at your school.</p>
+        </div>
+        <div class="welcome-avatar" id="welcomeAvatar">U</div>
+      </section>
+
+      <section class="quick-section">
+        <div class="section-heading">
+          <div>
+            <h2>Quick Access</h2>
+            <p>Everything you need in one place.</p>
+          </div>
+        </div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Latest Notices</h2>
+              <p>Stay updated with your school.</p>
+            </div>
+            <a href="Html/notices.html">View all</a>
+          </div>
+          <div id="noticeList" class="notice-list"></div>
+        </div>
+
+        <div class="panel events-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Upcoming Events</h2>
+              <p>What's coming up?</p>
+            </div>
+          </div>
+          <div id="eventList" class="event-list"></div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        © School Connect · Connecting your school community
+      </p>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNavigation"></nav>
+
+</body>
+</html>

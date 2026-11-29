@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Groups | School Connect</title>
+  <link rel="stylesheet" href="../Css/groups.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="brand">School <span>Connect</span></a>
+    <a href="dashboard.html" class="back-link">← Dashboard</a>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <div>
+        <p class="school-name" id="schoolName">Golamara High School</p>
+        <h1>Class Groups</h1>
+        <p class="subtitle">Connect and discuss with your classmates and teachers.</p>
+      </div>
+      <button id="createGroupBtn" class="create-btn" hidden>
+        + Create Group
+      </button>
+    </section>
+
+    <section class="groups-layout">
+
+      <!-- Group list -->
+      <aside class="groups-panel">
+        <div class="panel-heading">
+          <h2>Your Groups</h2>
+          <span id="groupCount">0 groups</span>
+        </div>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="groupSearch"
+            placeholder="Search groups...">
+        </div>
+
+        <div id="groupList" class="group-list"></div>
+      </aside>
+
+      <!-- Chat area -->
+      <section class="chat-panel" id="chatPanel">
+        <div class="chat-empty" id="emptyChat">
+          <div class="empty-icon">💬</div>
+          <h2>Select a group</h2>
+          <p>Choose a group to view its discussions.</p>
+        </div>
+
+        <div id="chatContent" class="chat-content" hidden>
+          <div class="chat-header">
+            <div>
+              <h2 id="chatGroupName">Group Name</h2>
+              <p id="chatGroupInfo">Group members</p>
+            </div>
+            <button id="deleteGroupBtn" class="delete-btn" hidden>
+              Delete
+            </button>
+          </div>
+
+          <div id="messageList" class="message-list"></div>
+
+          <form id="messageForm" class="message-form">
+            <input type="text" id="messageInput"
+              placeholder="Write a message..."
+              maxlength="1000" autocomplete="off" required>
+            <button type="submit" aria-label="Send message">➤</button>
+          </form>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Create group modal -->
+  <div class="modal" id="groupModal">
+    <div class="modal-content">
+      <div class="modal-heading">
+        <div>
+          <h2>Create a Group</h2>
+          <p>Create a new class or subject group.</p>
+        </div>
+        <button id="closeModalBtn" class="close-btn"
+          type="button">×</button>
+      </div>
+
+      <form id="groupForm">
+        <label for="newGroupName">Group name</label>
+        <input type="text" id="newGroupName"
+          placeholder="Example: Class XI - Mathematics"
+          maxlength="60" required>
+
+        <label for="newGroupClass">Class</label>
+        <select id="newGroupClass" required>
+          <option value="">Select class</option>
+          <option>Class V</option>
+          <option>Class VI</option>
+          <option>Class VII</option>
+          <option>Class VIII</option>
+          <option>Class IX</option>
+          <option>Class X</option>
+          <option>Class XI</option>
+          <option>Class XII</option>
+        </select>
+
+        <label for="newGroupSubject">Group type</label>
+        <select id="newGroupSubject" required>
+          <option value="General">General</option>
+          <option value="Science">Science</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Biology">Biology</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" class="submit-btn">Create Group</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../script/groups.js"></script>
+</body>
+</html>
