@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Admin | School Connect</title>
+  <link rel="stylesheet" href="../Css/platform-admin.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h2>School Connect</h2>
+    <span>Platform Admin</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <h1>Platform Dashboard</h1>
+      <p>Manage schools across the School Connect platform.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3>Total Schools</h3>
+        <p id="totalSchools">—</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Active Schools</h3>
+        <p id="activeSchools">—</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Inactive Schools</h3>
+        <p id="inactiveSchools">—</p>
+      </div>
+    </section>
+
+    <section class="school-section">
+      <div class="section-heading">
+        <h2>School Management</h2>
+        <button id="addSchoolBtn">+ Register School</button>
+        <div id="schoolFormContainer" class="school-form-container" hidden>
+  <h2>Register New School</h2>
+
+  <form id="schoolForm">
+    <label for="schoolName">School Name</label>
+    <input
+      type="text"
+      id="schoolName"
+      required
+      maxlength="100"
+      placeholder="Demo School"
+    >
+
+    <label for="schoolCode">School Code</label>
+    <input
+      type="text"
+      id="schoolCode"
+      required
+      maxlength="20"
+      placeholder="DEMO002"
+    >
+
+    <label for="schoolAddress">School Address</label>
+    <textarea
+      id="schoolAddress"
+      maxlength="250"
+      placeholder="Demo address"
+    ></textarea>
+
+    <button type="submit">Save School</button>
+    <button type="button" id="cancelSchoolBtn">Cancel</button>
+  </form>
+</div>
+      </div>
+
+      <div id="schoolList">
+        <p>School records will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+   <!-- Supabase JavaScript library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Supabase configuration -->
+<script src="../script/supabase-config.js"></script>
+
+<!-- Platform Admin logic -->
+<script src="../script/platform-admin.js"></script>
+</body>
+</html>

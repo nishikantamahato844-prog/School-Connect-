@@ -292,18 +292,22 @@ footer {
     </footer>
 
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="../script/supabase-config.js"></script>
 
 <script>
 // Show selected school
 const params = new URLSearchParams(window.location.search);
-const schoolId = params.get("school") || "GHS001";
+const schoolCode = params.get("school") || "GHS001";
 
 const schools = {
-    "GHS001": "Golamara High School"
+    "GHS001": "Golamara High School",
+    "DEMO001": "School Connect Demo School"
 };
 
 document.getElementById("schoolName").textContent =
-    schools[schoolId] || "Selected School";
+    schools[schoolCode] || "Selected School";
 
 // Show or hide password
 const password = document.getElementById("password");
@@ -320,22 +324,65 @@ toggle.addEventListener("click", function () {
 });
 
 // Login form
-document.getElementById("loginForm").addEventListener("submit", function (e) {
+document.getElementById("loginForm").addEventListener("submit", async function (e) {
     e.preventDefault();
 
-    sessionStorage.setItem("userName", "Nishikanta");
-sessionStorage.setItem("userRole", "parent");
-sessionStorage.setItem("schoolName", "Golamara High School");
+    const userId = document.getElementById("userId").value.trim();
+    const userPassword = password.value;
 
-window.location.href = "dashboard.html";
+    try {
+        // Supabase Auth uses email + password
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: userId,
+            password: userPassword
+        });
+
+        if (error) throw error;
+
+        // Check Platform Super Admin status
+        const { data: isSuperAdmin, error: adminError } =
+            await supabaseClient.rpc("is_platform_admin");
+
+        if (adminError) throw adminError;
+
+        if (isSuperAdmin) {
+            window.location.href = "platform-admin.html";
+            return;
+        }
+
+        // Load school profile
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("full_name, role, status, school_id")
+                .eq("user_id", data.user.id)
+                .single();
+
+        if (profileError) throw profileError;
+
+        if (profile.status !== "active") {
+            throw new Error("Your account is not active yet.");
+        }
+
+        sessionStorage.setItem("userName", profile.full_name);
+        sessionStorage.setItem("userRole", profile.role);
+        sessionStorage.setItem("schoolId", profile.school_id);
+
+        window.location.href = "dashboard.html";
+
+    } catch (error) {
+        console.error("Login error:", error);
+        alert(error.message || "Login failed. Please check your email and password.");
+    }
 });
 
 // Forgot password
 document.getElementById("forgotPassword").addEventListener("click", function (e) {
     e.preventDefault();
-    alert("Password recovery will be added later.");
+    alert("Password recovery will be configured after we set the correct redirect URL.");
 });
 </script>
+
 
 </body>
 </html>
